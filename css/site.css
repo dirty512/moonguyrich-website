@@ -248,6 +248,15 @@ body { margin: 0; background: #050608; color: #EDEBE6; font-family: 'Inter', sys
   .mgr-cp-title { font-size: 60px; }
 }
 
+/* homepage: no photo behind Heard On; the big name sits lower in the hero */
+.mgr-hero { max-height: 980px; }
+.mgr-hero-text { bottom: 14px; }
+.mgr-heard { margin-top: 0; padding-top: 120px; }
+@media (max-width: 760px) {
+  .mgr-hero-text { bottom: 10px; }
+  .mgr-heard { padding-top: 88px; }
+}
+
 /* heard on: songs on their own line under each artist */
 .mgr-heard ol { gap: 30px; }
 .mgr-heard li { flex-direction: column; align-items: flex-start; gap: 4px; }
