@@ -252,6 +252,7 @@ body { margin: 0; background: #050608; color: #EDEBE6; font-family: 'Inter', sys
 .mgr-hero { max-height: 980px; }
 .mgr-hero-text { bottom: 14px; }
 .mgr-heard { margin-top: 0; padding-top: 120px; }
+.mgr-contact > img { object-position: 50% 30%; }
 @media (max-width: 760px) {
   .mgr-hero-text { bottom: 10px; }
   .mgr-heard { padding-top: 88px; }
