@@ -252,15 +252,8 @@ body { margin: 0; background: #050608; color: #EDEBE6; font-family: 'Inter', sys
 .mgr-bio { margin-top: 96px; max-width: 760px; }
 .mgr-bio-lead { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.3; color: #F4F2ED; letter-spacing: -0.01em; }
 .mgr-bio-body { margin-top: 22px !important; max-width: 620px; font-size: 17px; line-height: 1.7; color: #A5AAB2; }
-.mgr-stats { display: flex; flex-wrap: wrap; gap: 28px 64px; margin: 44px 0 0; padding: 28px 0 0; border-top: 1px solid rgba(244,242,237,0.18); }
-.mgr-stats div { min-width: 0; }
-.mgr-stats dt { font-size: 56px; line-height: 1; color: #F4F2ED; }
-.mgr-stats dd { margin: 10px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #8E939B; }
 @media (max-width: 760px) {
   .mgr-bio { margin-top: 64px; }
-  .mgr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .mgr-stats dt { font-size: 40px; }
-  .mgr-stats dd { font-size: 10px; letter-spacing: 0.16em; line-height: 1.5; }
 }
 
 /* thanks + 404 */
