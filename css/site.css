@@ -192,7 +192,9 @@ body { color: #EDEBE6; }
 
 /* Credits: keep the background photo inside the credits list */
 .mgr-crwrap { overflow: clip; }
-.mgr-crwrap > .mgr-ptop { position: relative; z-index: 1; }
+.mgr-crwrap > .mgr-ptop { position: sticky; top: 0; z-index: 3; }
+.mgr-crlist { --cr-ft: -9999px; -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent var(--cr-ft), #000 calc(var(--cr-ft) + 90px)); mask-image: linear-gradient(180deg, transparent 0, transparent var(--cr-ft), #000 calc(var(--cr-ft) + 90px)); }
+@media (max-width: 900px), (max-height: 760px) { .mgr-crwrap > .mgr-ptop { position: relative; z-index: 3; } .mgr-crlist { -webkit-mask-image: none; mask-image: none; } }
 .mgr-crwrap ~ .mgr-cta, .mgr-crwrap ~ .mgr-foot { position: relative; z-index: 6; background: #050608; }
 
 /* ---------- page frame ---------- */

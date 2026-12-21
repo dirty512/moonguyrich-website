@@ -16,6 +16,22 @@
   var next = document.querySelector('input[name="_next"]');
   if (next) next.value = new URL('thanks.html', window.location.href).href;
 
+  /* ---------- credits: the list fades out as it scrolls up under the title ---------- */
+  var crTop = document.querySelector('.mgr-crwrap > .mgr-ptop'), crList = document.querySelector('.mgr-crlist');
+  if (crTop && crList) {
+    var crQueued = false;
+    var crFade = function () {
+      crQueued = false;
+      if (getComputedStyle(crTop).position !== 'sticky') { crList.style.removeProperty('--cr-ft'); return; }
+      var ft = crTop.getBoundingClientRect().bottom - crList.getBoundingClientRect().top;
+      crList.style.setProperty('--cr-ft', Math.round(ft) + 'px');
+    };
+    var crKick = function () { if (!crQueued) { crQueued = true; requestAnimationFrame(crFade); } };
+    window.addEventListener('scroll', crKick, { passive: true });
+    window.addEventListener('resize', crKick);
+    crFade();
+  }
+
   /* ---------- rocket cursor (desktop mouse only) ---------- */
   function rocket(accent) {
     var mm = function (q) { return window.matchMedia ? window.matchMedia(q) : null; };
