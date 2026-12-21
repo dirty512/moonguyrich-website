@@ -16,18 +16,30 @@
   var next = document.querySelector('input[name="_next"]');
   if (next) next.value = new URL('thanks.html', window.location.href).href;
 
-  /* ---------- homepage: the name locks at the top and the page fades out under it ---------- */
-  var hmName = document.querySelector('.mgr-homewrap > .mgr-hero-text'), hmBody = document.querySelector('.mgr-homebody');
-  if (hmName && hmBody) {
-    var hmQueued = false;
+  /* ---------- homepage: the name locks at the top, shrinks, and the page fades out under it ---------- */
+  var hmName = document.querySelector('.mgr-homewrap > .mgr-hero-text'), hmBody = document.querySelector('.mgr-homebody'),
+      hmHero = document.querySelector('.mgr-homewrap > .mgr-hero');
+  if (hmName && hmBody && hmHero) {
+    var hmMeta = hmName.querySelector('.mgr-hero-meta'), hmH1 = hmName.querySelector('h1');
+    var hmQueued = false, hmH = 0, hmMetaH = 0, hmS = 1;
     var hmSize = function () {
-      var h = hmName.offsetHeight;
-      hmName.style.marginTop = (-h) + 'px';
-      document.documentElement.style.setProperty('--hn-h', h + 'px');
+      hmH = hmName.offsetHeight;
+      hmName.style.marginTop = (-hmH) + 'px';
+      hmMetaH = hmMeta ? hmMeta.offsetHeight + (parseFloat(getComputedStyle(hmMeta).marginBottom) || 0) : 0;
+      var target = Math.min(100, Math.max(40, window.innerWidth * 0.07));   /* height of the name once it locks */
+      hmS = Math.min(1, Math.max(0.4, target / (hmH1.offsetHeight || target)));
+      document.documentElement.style.setProperty('--hn-h', Math.round((hmH - hmMetaH) * hmS + 16) + 'px');
     };
     var hmFade = function () {
       hmQueued = false;
-      if (getComputedStyle(hmName).position !== 'sticky') { hmBody.style.removeProperty('--hm-ft'); return; }
+      if (getComputedStyle(hmName).position !== 'sticky') {
+        hmName.style.transform = ''; if (hmMeta) hmMeta.style.opacity = '';
+        hmBody.style.removeProperty('--hm-ft'); return;
+      }
+      var p = Math.min(1, Math.max(0, (hmH - hmHero.getBoundingClientRect().bottom) / 160));
+      var sc = 1 - (1 - hmS) * p;
+      hmName.style.transform = p ? 'translateY(' + (-hmMetaH * sc * p).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')' : '';
+      if (hmMeta) hmMeta.style.opacity = p ? String(1 - p) : '';
       hmBody.style.setProperty('--hm-ft', Math.round(hmName.getBoundingClientRect().bottom - hmBody.getBoundingClientRect().top) + 'px');
     };
     var hmKick = function () { if (!hmQueued) { hmQueued = true; requestAnimationFrame(hmFade); } };
