@@ -248,6 +248,15 @@ body { margin: 0; background: #050608; color: #EDEBE6; font-family: 'Inter', sys
   .mgr-cp-title { font-size: 60px; }
 }
 
+/* heard on: songs on their own line under each artist */
+.mgr-heard ol { gap: 30px; }
+.mgr-heard li { flex-direction: column; align-items: flex-start; gap: 4px; }
+.mgr-heard li span + span { font-size: 16px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .mgr-heard ol { gap: 22px; }
+  .mgr-heard li span + span { font-size: 14px; }
+}
+
 /* homepage bio */
 .mgr-bio { margin-top: 96px; max-width: 760px; }
 .mgr-bio-lead { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.3; color: #F4F2ED; letter-spacing: -0.01em; }
