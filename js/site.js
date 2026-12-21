@@ -16,6 +16,27 @@
   var next = document.querySelector('input[name="_next"]');
   if (next) next.value = new URL('thanks.html', window.location.href).href;
 
+  /* ---------- homepage: the name locks at the top and the page fades out under it ---------- */
+  var hmName = document.querySelector('.mgr-homewrap > .mgr-hero-text'), hmBody = document.querySelector('.mgr-homebody');
+  if (hmName && hmBody) {
+    var hmQueued = false;
+    var hmSize = function () {
+      var h = hmName.offsetHeight;
+      hmName.style.marginTop = (-h) + 'px';
+      document.documentElement.style.setProperty('--hn-h', h + 'px');
+    };
+    var hmFade = function () {
+      hmQueued = false;
+      if (getComputedStyle(hmName).position !== 'sticky') { hmBody.style.removeProperty('--hm-ft'); return; }
+      hmBody.style.setProperty('--hm-ft', Math.round(hmName.getBoundingClientRect().bottom - hmBody.getBoundingClientRect().top) + 'px');
+    };
+    var hmKick = function () { if (!hmQueued) { hmQueued = true; requestAnimationFrame(hmFade); } };
+    window.addEventListener('scroll', hmKick, { passive: true });
+    window.addEventListener('resize', function () { hmSize(); hmKick(); });
+    hmSize(); hmFade();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { hmSize(); hmKick(); });
+  }
+
   /* ---------- credits: the list fades out as it scrolls up under the title ---------- */
   var crTop = document.querySelector('.mgr-crwrap > .mgr-ptop'), crList = document.querySelector('.mgr-crlist');
   if (crTop && crList) {
