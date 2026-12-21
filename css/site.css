@@ -185,6 +185,11 @@ body { color: #EDEBE6; }
   .mgr-vtitle + .mgr-vsec { padding-top: 28px; padding-bottom: 64px; }
 }
 
+/* Credits background: more visible, adjustable through css variables */
+.mgr-crbg { --cr-op: 0.85; --cr-fade: 0.35; --cr-gray: 1; --cr-pos: 50% 30%; }
+.mgr-crbg img { opacity: var(--cr-op); filter: grayscale(var(--cr-gray)) contrast(1.05); object-position: var(--cr-pos); transition: opacity .3s ease; }
+.mgr-crbg::after { background: linear-gradient(180deg, #050608 0%, rgba(5,6,8,var(--cr-fade)) 16%, rgba(5,6,8,var(--cr-fade)) 74%, #050608 100%); }
+
 /* Credits: keep the background photo inside the credits list */
 .mgr-crwrap { overflow: clip; }
 .mgr-crwrap ~ .mgr-cta, .mgr-crwrap ~ .mgr-foot { position: relative; z-index: 6; background: #050608; }
