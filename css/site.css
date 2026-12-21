@@ -194,7 +194,7 @@ body { color: #EDEBE6; }
 .mgr-crwrap { overflow: clip; }
 .mgr-homewrap { position: relative; }
 .mgr-homewrap > .mgr-hero-text { position: sticky; top: 0; left: auto; right: auto; bottom: auto; z-index: 5; margin-top: calc(-0.152 * (100vw - 2 * var(--pad)) - 96px); padding: 24px var(--pad) 14px; }
-.mgr-homewrap > .mgr-hero-text { transform-origin: var(--pad) 0; will-change: transform; }
+.mgr-homewrap > .mgr-hero-text { transform-origin: 50% 0; will-change: transform; }
 .mgr-hero-text h1 { margin: 0; line-height: 0; }
 .mgr-hero-text h1 svg { display: block; width: 100%; height: auto; overflow: visible; }
 .mgr-homebody { position: relative; z-index: 1; --hm-ft: -9999px; -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--hm-ft) + 16px), #000 calc(var(--hm-ft) + 86px)); mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--hm-ft) + 16px), #000 calc(var(--hm-ft) + 86px)); }

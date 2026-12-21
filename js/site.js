@@ -26,8 +26,7 @@
       hmH = hmName.offsetHeight;
       hmName.style.marginTop = (-hmH) + 'px';
       hmMetaH = hmMeta ? hmMeta.offsetHeight + (parseFloat(getComputedStyle(hmMeta).marginBottom) || 0) : 0;
-      var target = Math.min(100, Math.max(40, window.innerWidth * 0.07));   /* height of the name once it locks */
-      hmS = Math.min(1, Math.max(0.4, target / (hmH1.offsetHeight || target)));
+      hmS = window.innerWidth >= 760 ? 0.7 : 0.85;   /* size of the name once it locks, centered */
       document.documentElement.style.setProperty('--hn-h', Math.round((hmH - hmMetaH) * hmS + 16) + 'px');
     };
     var hmFade = function () {
@@ -38,7 +37,7 @@
       }
       var p = Math.min(1, Math.max(0, (hmH - hmHero.getBoundingClientRect().bottom) / 160));
       var sc = 1 - (1 - hmS) * p;
-      hmName.style.transform = p ? 'translateY(' + (-hmMetaH * sc * p).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')' : '';
+      hmName.style.transform = p ? 'translateY(' + (-(hmMetaH * sc - 12) * p).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')' : '';
       if (hmMeta) hmMeta.style.opacity = p ? String(1 - p) : '';
       hmBody.style.setProperty('--hm-ft', Math.round(hmName.getBoundingClientRect().bottom - hmBody.getBoundingClientRect().top) + 'px');
     };
