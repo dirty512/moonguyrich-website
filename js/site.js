@@ -56,9 +56,7 @@
       var i = list ? list.indexOf(vid) : -1;
       if (i >= 0) ytPlayer.playVideoAt(i);
       else ytPlayer.loadPlaylist({ list: PL, listType: 'playlist', index: +a.getAttribute('data-i') });
-      plMark(vid);
-      var r = ytFrame.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > window.innerHeight) ytFrame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      plMark(vid);   /* stay on the list: no jump up to the player */
     };
     plList.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-v]') : null;
