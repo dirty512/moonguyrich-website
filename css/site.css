@@ -193,6 +193,17 @@ body { color: #EDEBE6; }
 /* Credits: keep the background photo inside the credits list */
 .mgr-crwrap { overflow: clip; }
 .mgr-vembed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mgr-cover { position: absolute; inset: 0; z-index: 2; isolation: isolate; display: flex; align-items: center; gap: clamp(18px, 2.6vw, 34px); padding: 0 clamp(22px, 4vw, 56px); background: #0B0C0E; color: #F4F2ED !important; text-decoration: none; transition: opacity .4s ease, visibility .4s; }
+.mgr-cover img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: grayscale(1) contrast(1.05) brightness(.42); }
+.mgr-cover-btn { flex: none; width: clamp(62px, 7.5vw, 96px); height: clamp(62px, 7.5vw, 96px); border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; padding-left: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.45); transition: transform .25s ease; }
+.mgr-cover:hover .mgr-cover-btn { transform: scale(1.07); }
+.mgr-cover-text { display: flex; flex-direction: column; min-width: 0; }
+.mgr-cover-k { font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.mgr-cover-t { font-size: clamp(42px, 6.4vw, 104px); line-height: .95; text-transform: uppercase; }
+.mgr-cover-s { margin-top: 14px; font-size: clamp(14px, 1.3vw, 17px); color: #CFCCC5; }
+.mgr-cover-arrow { display: inline-block; color: var(--gold); margin-left: 4px; }
+.mgr-vembed.is-started .mgr-cover { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 560px) { .mgr-cover-k { display: none; } .mgr-cover-s { margin-top: 8px; } .mgr-cover-btn svg { width: 22px; height: 25px; } }
 .mgr-playlist .mgr-pl-list { position: relative; max-height: 372px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3A3E45 transparent; padding-right: 6px; }
 .mgr-pl-list li a { border-radius: 4px; transition: background .2s ease; }
 .mgr-pl-list li a:hover { background: #1B1E23; }

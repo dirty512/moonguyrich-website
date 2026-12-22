@@ -23,11 +23,20 @@
     var plLinks = [].slice.call(plList.querySelectorAll('a[data-v]'));
     var plBtn = document.getElementById('mgr-pl-play');
     var npTitle = document.getElementById('mgr-np-title'), npSub = document.getElementById('mgr-np-sub');
+    var npLabel = document.getElementById('mgr-np-label'), plCover = document.getElementById('mgr-cover'),
+        plFeat = ytFrame.parentNode, plArrow = document.getElementById('mgr-cover-arrow'), plCol = plList.closest ? plList.closest('.mgr-playlist-col') : null;
+    var plStart = function () { plFeat.classList.add('is-started'); };
+    var plPoint = function () {   /* arrow points at the list: right when side by side, down when stacked */
+      if (!plArrow || !plCol) return;
+      plArrow.textContent = plCol.getBoundingClientRect().top > plFeat.getBoundingClientRect().bottom - 10 ? '↓' : '→';
+    };
+    plPoint(); window.addEventListener('resize', plPoint);
     var plMark = function (vid) {
       plLinks.forEach(function (a) {
         var on = a.getAttribute('data-v') === vid;
         a.classList.toggle('is-playing', on);
         if (!on) return;
+        if (npLabel) npLabel.textContent = 'NOW PLAYING';
         if (npTitle) npTitle.textContent = a.getAttribute('data-t');
         if (npSub) npSub.textContent = a.getAttribute('data-a');
         var li = a.parentNode, top = li.offsetTop;
@@ -36,9 +45,11 @@
     };
     var plState = function (e) {
       if (plBtn) plBtn.classList.toggle('is-playing', e.data === 1 || e.data === 3);
+      if (e.data === 1) plStart();
       try { var d = ytPlayer.getVideoData(); if (d && d.video_id) plMark(d.video_id); } catch (err) {}
     };
     var plPlay = function (a) {
+      plStart();
       var vid = a.getAttribute('data-v'), list = null;
       try { list = ytPlayer.getPlaylist(); } catch (err) {}
       var i = list ? list.indexOf(vid) : -1;
@@ -57,7 +68,11 @@
       if (!ytReady) return;
       e.preventDefault();
       var st = ytPlayer.getPlayerState();
-      if (st === 1 || st === 3) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
+      if (st === 1 || st === 3) ytPlayer.pauseVideo(); else { plStart(); ytPlayer.playVideo(); }
+    });
+    if (plCover) plCover.addEventListener('click', function (e) {
+      if (!ytReady) return;      /* before the player is ready this opens the playlist on YouTube Music */
+      e.preventDefault(); plStart(); ytPlayer.playVideo();
     });
     window.onYouTubeIframeAPIReady = function () {
       ytPlayer = new YT.Player(ytFrame, { host: 'https://www.youtube-nocookie.com',
