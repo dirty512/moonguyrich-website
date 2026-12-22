@@ -24,11 +24,12 @@
     var plBtn = document.getElementById('mgr-pl-play');
     var npTitle = document.getElementById('mgr-np-title'), npSub = document.getElementById('mgr-np-sub');
     var npLabel = document.getElementById('mgr-np-label'), plCover = document.getElementById('mgr-cover'),
-        plFeat = ytFrame.parentNode, plArrow = document.getElementById('mgr-cover-arrow'), plCol = plList.closest ? plList.closest('.mgr-playlist-col') : null;
+        plFeat = ytFrame.closest ? ytFrame.closest('.mgr-feature') : ytFrame.parentNode, plArrow = document.getElementById('mgr-cover-arrow'), plCol = plList.closest ? plList.closest('.mgr-playlist-col') : null;
     var plStart = function () { plFeat.classList.add('is-started'); };
     var plPoint = function () {   /* arrow points at the list: right when side by side, down when stacked */
       if (!plArrow || !plCol) return;
-      plArrow.classList.toggle('is-down', plCol.getBoundingClientRect().top > plFeat.getBoundingClientRect().bottom - 10);
+      var stacked = plCol.getBoundingClientRect().top > plFeat.getBoundingClientRect().bottom - 10;
+      plArrow.classList.toggle('is-down', stacked); plFeat.classList.toggle('is-stacked', stacked);
     };
     plPoint(); window.addEventListener('resize', plPoint);
     var plMark = function (vid) {
