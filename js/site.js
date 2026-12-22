@@ -16,6 +16,57 @@
   var next = document.querySelector('input[name="_next"]');
   if (next) next.value = new URL('thanks.html', window.location.href).href;
 
+  /* ---------- homepage: click a song in the list and it plays in the player ---------- */
+  var ytFrame = document.getElementById('mgr-yt'), plList = document.querySelector('.mgr-pl-list');
+  if (ytFrame && plList) {
+    var PL = 'PLHXbv9U8qnd0', ytPlayer = null, ytReady = false;
+    var plLinks = [].slice.call(plList.querySelectorAll('a[data-v]'));
+    var plBtn = document.getElementById('mgr-pl-play');
+    var npTitle = document.getElementById('mgr-np-title'), npSub = document.getElementById('mgr-np-sub');
+    var plMark = function (vid) {
+      plLinks.forEach(function (a) {
+        var on = a.getAttribute('data-v') === vid;
+        a.classList.toggle('is-playing', on);
+        if (!on) return;
+        if (npTitle) npTitle.textContent = a.getAttribute('data-t');
+        if (npSub) npSub.textContent = a.getAttribute('data-a');
+        var li = a.parentNode, top = li.offsetTop;
+        if (top < plList.scrollTop || top + li.offsetHeight > plList.scrollTop + plList.clientHeight) plList.scrollTop = Math.max(0, top - 8);
+      });
+    };
+    var plState = function (e) {
+      if (plBtn) plBtn.classList.toggle('is-playing', e.data === 1 || e.data === 3);
+      try { var d = ytPlayer.getVideoData(); if (d && d.video_id) plMark(d.video_id); } catch (err) {}
+    };
+    var plPlay = function (a) {
+      var vid = a.getAttribute('data-v'), list = null;
+      try { list = ytPlayer.getPlaylist(); } catch (err) {}
+      var i = list ? list.indexOf(vid) : -1;
+      if (i >= 0) ytPlayer.playVideoAt(i);
+      else ytPlayer.loadPlaylist({ list: PL, listType: 'playlist', index: +a.getAttribute('data-i') });
+      plMark(vid);
+      var r = ytFrame.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) ytFrame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    plList.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[data-v]') : null;
+      if (!a || !ytReady) return;      /* before the player is ready the link opens the song on YouTube */
+      e.preventDefault(); plPlay(a);
+    });
+    if (plBtn) plBtn.addEventListener('click', function (e) {
+      if (!ytReady) return;
+      e.preventDefault();
+      var st = ytPlayer.getPlayerState();
+      if (st === 1 || st === 3) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
+    });
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player(ytFrame, { host: 'https://www.youtube-nocookie.com',
+        events: { onReady: function () { ytReady = true; }, onStateChange: plState } });
+    };
+    var ytTag = document.createElement('script'); ytTag.src = 'https://www.youtube.com/iframe_api'; ytTag.async = true;
+    document.head.appendChild(ytTag);
+  }
+
   /* ---------- homepage: the name locks at the top, shrinks, and the page fades out under it ---------- */
   var hmName = document.querySelector('.mgr-homewrap > .mgr-hero-text'), hmBody = document.querySelector('.mgr-homebody'),
       hmHero = document.querySelector('.mgr-homewrap > .mgr-hero');

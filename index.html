@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=9173fd7a">
+<link rel="stylesheet" href="css/site.css?v=e0f1f22f">
 </head>
 <body data-rocket="#B9A06A">
 <header class="site-head">
@@ -55,9 +55,9 @@
 <p class="mgr-eyebrow">Music</p>
 <div class="mgr-music-row">
 <div class="mgr-feature">
-<div class="mgr-vcard mgr-vembed"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLHXbv9U8qnd0&amp;rel=0" title="Songs / Beats / Feat. playlist by Moon Guy Rich" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="mgr-vcard mgr-vembed"><iframe id="mgr-yt" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLHXbv9U8qnd0&amp;rel=0&amp;enablejsapi=1" title="Songs / Beats / Feat. playlist by Moon Guy Rich" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div class="mgr-feature-meta">
-<div><p class="mgr-now">PLAYLIST</p><p class="mgr-display mgr-feature-title">Songs / Beats / Feat.</p><p class="mgr-feature-sub">Songs I made, wrote or featured on. Press play and it runs right here.</p></div>
+<div><p class="mgr-now">NOW PLAYING</p><p class="mgr-display mgr-feature-title" id="mgr-np-title">I Work Hard</p><p class="mgr-feature-sub" id="mgr-np-sub">Moon Guy Rich, Chingo Bling</p></div>
 <a class="mgr-under" href="videos.html">All videos →</a>
 </div>
 </div>
@@ -65,15 +65,44 @@
 <div class="mgr-playlist">
 <div class="mgr-pl-head">
 <img src="img/04-home-playlist-cover.jpg" alt="Close-up of Moon Guy Rich in sunglasses">
-<div><p class="mgr-eyebrow" style="letter-spacing:0.08em">Playlist</p><p class="mgr-pl-title">My Productions &amp; Features</p><a class="mgr-follow" href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener">Follow</a></div>
-<a class="mgr-pl-play" href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener" aria-label="Play on YouTube Music"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17l14-8.5z" fill="#050608"/></svg></a>
+<div><p class="mgr-eyebrow" style="letter-spacing:0.08em">Playlist</p><p class="mgr-pl-title">Songs / Beats / Feat.</p><a class="mgr-follow" href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener">Follow</a></div>
+<a class="mgr-pl-play" id="mgr-pl-play" href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener" aria-label="Play or pause the playlist"><svg class="ico-play" width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17l14-8.5z" fill="#050608"/></svg><svg class="ico-pause" width="16" height="18" viewBox="0 0 16 18"><path d="M1 1h4.5v16H1zM10.5 1H15v16h-4.5z" fill="#050608"/></svg></a>
 </div>
-<ol>
-<li><a href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener"><b>1</b><span><span>Anything For Me</span><small>Berner, Kris Nava</small></span></a></li>
-<li><a href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener"><b>2</b><span><span>Volando</span><small>Berner, Kris Nava</small></span></a></li>
-<li><a href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener"><b>3</b><span><span>Players</span><small>Berner</small></span></a></li>
-<li><a href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener"><b>4</b><span><span>Get It In</span><small>Berner, Grand-O</small></span></a></li>
-<li><a href="https://music.youtube.com/playlist?list=PLHXbv9U8qnd0" target="_blank" rel="noopener"><b>5</b><span><span>Reach Out</span><small>Moon Guy Rich</small></span></a></li>
+<ol class="mgr-pl-list">
+<li><a href="https://www.youtube.com/watch?v=iLo32zt0YKg&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="0" data-v="iLo32zt0YKg" data-t="I Work Hard" data-a="Moon Guy Rich, Chingo Bling"><b>1</b><span><span>I Work Hard</span><small>Moon Guy Rich, Chingo Bling</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=t6pBkX9hZTM&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="1" data-v="t6pBkX9hZTM" data-t="Around The World" data-a="Baby Bash, Moon Guy Rich"><b>2</b><span><span>Around The World</span><small>Baby Bash, Moon Guy Rich</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=QX7ZqQZZprE&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="2" data-v="QX7ZqQZZprE" data-t="Players" data-a="Berner, Big Tone"><b>3</b><span><span>Players</span><small>Berner, Big Tone</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=da0q8DrYyNE&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="3" data-v="da0q8DrYyNE" data-t="Volando" data-a="Berner, Kris Nava"><b>4</b><span><span>Volando</span><small>Berner, Kris Nava</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=d-1GyioLIb4&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="4" data-v="d-1GyioLIb4" data-t="Ten Toes Down" data-a="Baby Bash, Moon Guy Rich"><b>5</b><span><span>Ten Toes Down</span><small>Baby Bash, Moon Guy Rich</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=mh6BJuJuS_A&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="5" data-v="mh6BJuJuS_A" data-t="Reach Out" data-a="Moon Guy Rich"><b>6</b><span><span>Reach Out</span><small>Moon Guy Rich</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=yrol00Cuu18&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="6" data-v="yrol00Cuu18" data-t="Scottsdale" data-a="Moon Guy Rich"><b>7</b><span><span>Scottsdale</span><small>Moon Guy Rich</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=sKKcd-S_Krs&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="7" data-v="sKKcd-S_Krs" data-t="I Know" data-a="Moon Guy Rich"><b>8</b><span><span>I Know</span><small>Moon Guy Rich</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=ORbL7j5eAkY&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="8" data-v="ORbL7j5eAkY" data-t="One Of Them Days" data-a="Lone Star Locos"><b>9</b><span><span>One Of Them Days</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=_9VEy_v5f5E&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="9" data-v="_9VEy_v5f5E" data-t="Don&#x27;t Worry" data-a="Lone Star Locos"><b>10</b><span><span>Don&#x27;t Worry</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=Nrrdh2KpTUA&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="10" data-v="Nrrdh2KpTUA" data-t="The Bottom" data-a="Lone Star Locos"><b>11</b><span><span>The Bottom</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=nCYRBHNVhV8&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="11" data-v="nCYRBHNVhV8" data-t="Ride" data-a="Lone Star Locos"><b>12</b><span><span>Ride</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=RvFibGyTaZE&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="12" data-v="RvFibGyTaZE" data-t="Break Through" data-a="Lone Star Locos"><b>13</b><span><span>Break Through</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=vGeLYmPPPtM&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="13" data-v="vGeLYmPPPtM" data-t="Sideways" data-a="Lone Star Locos"><b>14</b><span><span>Sideways</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=Niti0aGKiVA&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="14" data-v="Niti0aGKiVA" data-t="So Long" data-a="Lone Star Locos"><b>15</b><span><span>So Long</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=2muH3l30tjY&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="15" data-v="2muH3l30tjY" data-t="On My Shoulders" data-a="Lone Star Locos"><b>16</b><span><span>On My Shoulders</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=GouiqgcmNzo&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="16" data-v="GouiqgcmNzo" data-t="Came From Nothing" data-a="Lone Star Locos"><b>17</b><span><span>Came From Nothing</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=P_ViVUMIF88&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="17" data-v="P_ViVUMIF88" data-t="Texas Boys" data-a="Lone Star Locos"><b>18</b><span><span>Texas Boys</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=5a0WBSeKyyM&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="18" data-v="5a0WBSeKyyM" data-t="Fighting Dirty!" data-a="Lone Star Locos"><b>19</b><span><span>Fighting Dirty!</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=plls_tTG95Y&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="19" data-v="plls_tTG95Y" data-t="You Can Keep It" data-a="Lone Star Locos"><b>20</b><span><span>You Can Keep It</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=t7g_fkPjqpg&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="20" data-v="t7g_fkPjqpg" data-t="Like An ACE" data-a="Lone Star Locos"><b>21</b><span><span>Like An ACE</span><small>Lone Star Locos</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=_Y2k5ZA1TpQ&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="21" data-v="_Y2k5ZA1TpQ" data-t="Anything For Me" data-a="Berner, Kris Nava"><b>22</b><span><span>Anything For Me</span><small>Berner, Kris Nava</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=gS5Vm3QmTrE&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="22" data-v="gS5Vm3QmTrE" data-t="Down The Slow Lane" data-a="Dat Boi T"><b>23</b><span><span>Down The Slow Lane</span><small>Dat Boi T</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=8bm6-YXvibQ&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="23" data-v="8bm6-YXvibQ" data-t="Southside" data-a="Dat Boi T"><b>24</b><span><span>Southside</span><small>Dat Boi T</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=UoaSUjvp3u0&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="24" data-v="UoaSUjvp3u0" data-t="Hustle Town" data-a="Dat Boi T"><b>25</b><span><span>Hustle Town</span><small>Dat Boi T</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=770vlSQ0Mcg&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="25" data-v="770vlSQ0Mcg" data-t="Mood" data-a="DirtRichMusic"><b>26</b><span><span>Mood</span><small>DirtRichMusic</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=fWqn3Ffmas8&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="26" data-v="fWqn3Ffmas8" data-t="On My Toes" data-a="DirtRichMusic"><b>27</b><span><span>On My Toes</span><small>DirtRichMusic</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=c48n6jW6pNs&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="27" data-v="c48n6jW6pNs" data-t="That&#x27;s a Must" data-a="DirtRichMusic"><b>28</b><span><span>That&#x27;s a Must</span><small>DirtRichMusic</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=7Ly49GNomLg&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="28" data-v="7Ly49GNomLg" data-t="On Me" data-a="DirtRichMusic"><b>29</b><span><span>On Me</span><small>DirtRichMusic</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=WGK2SLt_dFA&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="29" data-v="WGK2SLt_dFA" data-t="Roll the Dice" data-a="DirtRichMusic"><b>30</b><span><span>Roll the Dice</span><small>DirtRichMusic</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=oBntEMlz3cs&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="30" data-v="oBntEMlz3cs" data-t="Make It Shake" data-a="DirtRichMusic"><b>31</b><span><span>Make It Shake</span><small>DirtRichMusic</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=kOCNTVWCp3o&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="31" data-v="kOCNTVWCp3o" data-t="Gloomy Days" data-a="DirtRichMusic"><b>32</b><span><span>Gloomy Days</span><small>DirtRichMusic</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=PFsHYnZ7yxs&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="32" data-v="PFsHYnZ7yxs" data-t="Make a Move" data-a="DirtRichMusic"><b>33</b><span><span>Make a Move</span><small>DirtRichMusic</small></span></a></li>
+<li><a href="https://www.youtube.com/watch?v=5xkUmOoC04E&amp;list=PLHXbv9U8qnd0" target="_blank" rel="noopener" data-i="33" data-v="5xkUmOoC04E" data-t="Ride" data-a="DirtRichMusic"><b>34</b><span><span>Ride</span><small>DirtRichMusic</small></span></a></li>
 </ol>
 </div>
 <div class="mgr-listen"><a href="https://open.spotify.com/artist/05gDPFcrtYiPbM0G1sftfl" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/us/search?term=moon%20guy%20rich" target="_blank" rel="noopener">Apple Music</a><a href="https://music.youtube.com/search?q=moon+guy+rich" target="_blank" rel="noopener">YouTube</a></div>
@@ -100,6 +129,6 @@
 </div></footer>
 </div>
 
-<script src="js/site.js?v=9173fd7a"></script>
+<script src="js/site.js?v=e0f1f22f"></script>
 </body>
 </html>
