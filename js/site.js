@@ -28,7 +28,7 @@
     var plStart = function () { plFeat.classList.add('is-started'); };
     var plPoint = function () {   /* arrow points at the list: right when side by side, down when stacked */
       if (!plArrow || !plCol) return;
-      plArrow.textContent = plCol.getBoundingClientRect().top > plFeat.getBoundingClientRect().bottom - 10 ? '↓' : '→';
+      plArrow.classList.toggle('is-down', plCol.getBoundingClientRect().top > plFeat.getBoundingClientRect().bottom - 10);
     };
     plPoint(); window.addEventListener('resize', plPoint);
     var plMark = function (vid) {
