@@ -192,6 +192,7 @@ body { color: #EDEBE6; }
 
 /* Credits: keep the background photo inside the credits list */
 .mgr-crwrap { overflow: clip; }
+.mgr-vembed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .mgr-homewrap { position: relative; }
 .mgr-homewrap > .mgr-hero-text { position: sticky; top: 0; left: auto; right: auto; bottom: auto; z-index: 5; margin-top: calc(-0.152 * (100vw - 2 * var(--pad)) - 96px); padding: 24px var(--pad) 14px; }
 .mgr-homewrap > .mgr-hero-text { transform-origin: 50% 0; will-change: transform; }
